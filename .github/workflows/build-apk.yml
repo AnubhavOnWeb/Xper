@@ -13,20 +13,28 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 8
+      - name: Set up JDK 17 for Android SDK tools
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '8'
+          java-version: '17'
 
-      - name: Set up Android SDK (API 29 + build-tools 29.0.3)
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
           packages: 'platforms;android-29 build-tools;29.0.3'
           accept-android-sdk-licenses: true
 
-      - name: Set up Gradle
+      - name: Switch to JDK 8 for Gradle build
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Set up Gradle 6.8.3
         uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: '6.8.3'
 
       - name: Assemble Debug APK
         run: gradle assembleDebug --stacktrace
