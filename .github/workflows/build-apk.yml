@@ -1,0 +1,38 @@
+name: Build xPER Android 4 APK
+
+on:
+  push:
+    branches: [ "**" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Set up Android SDK (API 29 + legacy build-tools for SDK 16-19)
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: 29
+          build-tools: 29.0.3
+
+      - name: Set up Gradle
+        uses: gradle/gradle-build-action@v3
+
+      - name: Assemble Debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xPER-android4-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
