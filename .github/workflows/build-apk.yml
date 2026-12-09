@@ -14,16 +14,16 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 8
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '8'
 
-      - name: Set up Android SDK (API 29 + legacy build-tools for SDK 16-19)
+      - name: Set up Android SDK (API 29 + build-tools 29.0.3)
         uses: android-actions/setup-android@v3
         with:
-          api-level: 29
-          build-tools: 29.0.3
+          packages: 'platforms;android-29 build-tools;29.0.3'
+          accept-android-sdk-licenses: true
 
       - name: Set up Gradle
         uses: gradle/gradle-build-action@v3
